@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shengji-cli"
+version = "0.2.0"
+description = "CLI and agent skills for authorized Shengji interview workflows"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.11"
+dependencies = ["requests>=2.32.5,<3", "keyring>=25,<26", "requests-toolbelt>=1,<2", "filelock>=3.20,<4"]
+
+[project.scripts]
+shengji = "shengji.main:main"
+
+[tool.setuptools]
+packages = ["shengji", "shengji.skills_data"]
+package-dir = {shengji = "src/shengji", "shengji.skills_data" = "skills"}
+
+[tool.setuptools.package-data]
+"shengji.skills_data" = ["*/SKILL.md", "*/references/*.md"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E4","E7","E9","F","I"]

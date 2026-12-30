@@ -1,0 +1,16 @@
+.venv/
+/pip/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ruff_cache/
+.pytest_cache/
+.coverage
+.env*
+*.log
+*.sqlite*
+*.wav
+*.mp3
+*.m4a
