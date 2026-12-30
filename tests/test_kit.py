@@ -46,7 +46,7 @@ class Installation(TestCase):
     def test_all_agents_and_reference(self):
         for action in ["install", "install", "update", "list"]:
             result = reg.manage(self.args, action)
-            self.assertEqual([item["state"] for item in result["skills"]], ["current"] * 4)
+            self.assertEqual([item["state"] for item in result["skills"]], ["current"] * 8)
         for root in reg.roots(self.args):
             self.assertTrue((root / "shengji-interview/references/draft.md").is_file())
         reg.manage(self.args, "uninstall")

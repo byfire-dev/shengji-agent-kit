@@ -35,7 +35,7 @@ shengji version
 shengji skills list --agent codex
 ```
 
-把 `--agent codex` 换成实际安装参数。两项 Skill 应为 `current`。新开智能体会话，再调用 `shengji-connect` 和 `shengji-interview`。
+把 `--agent codex` 换成实际安装参数。四项 Skill（shengji-connect、shengji-interview、shengji-memory、shengji-recall）应为 `current`。新开智能体会话，再调用 `shengji-connect` 和 `shengji-interview`。
 
 ## 3. 连接用户指定的声迹站点
 

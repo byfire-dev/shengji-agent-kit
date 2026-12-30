@@ -66,8 +66,17 @@ class Client:
         self.vault.set_password(CLIENT, self.site, json.dumps(record))
         return record
 
-    def login(self, manual):
-        values = authorize(self.site, manual)
+    def login(self, manual, profile="interview"):
+        scopes = {
+            "interview": "interview transcript draft history",
+            "memory-read": "memory.read",
+            "memory-update": "interview transcript draft memory.read memory.propose",
+        }
+        if profile != "interview":
+            from .memory import check_server
+
+            check_server(self)
+        values = authorize(self.site, manual, scopes[profile])
         with self.lock:
             old = self.credentials()
             self.issue(values)

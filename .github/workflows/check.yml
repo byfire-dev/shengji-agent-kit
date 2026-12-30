@@ -26,7 +26,7 @@ jobs:
       - run: ruff format --check
       - run: python -m unittest discover -s tests -v
       - run: python -I install.py --agent all
-      - run: python -c "import os,pathlib,subprocess,json; p=pathlib.Path.home()/'.local/bin'/('shengji.cmd' if os.name=='nt' else 'shengji'); data=json.loads(subprocess.check_output([str(p),'skills','list','--agent','all'])); assert [s['state'] for s in data['skills']]==['current']*4"
+      - run: python -c "import os,pathlib,subprocess,json; p=pathlib.Path.home()/'.local/bin'/('shengji.cmd' if os.name=='nt' else 'shengji'); data=json.loads(subprocess.check_output([str(p),'skills','list','--agent','all'])); assert [s['state'] for s in data['skills']]==['current']*8"
       - run: python -c "import hashlib,pathlib; p=next(pathlib.Path('dist').glob('*.whl')); (p.parent/'SHA256SUMS').write_text(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.name+'\n')"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: github.event_name == 'workflow_dispatch'
