@@ -6,7 +6,7 @@ import keyring
 import requests
 from filelock import Timeout
 
-from . import __version__, interviews, registration
+from . import __version__, interviews, memory, registration
 from .client import Client
 from .config import Failure, configure, settings
 
@@ -16,7 +16,11 @@ def parse():
     root.add_argument("--version", action="version", version=f"shengji {__version__}")
     commands = root.add_subparsers(dest="resource", required=True)
     actions = commands.add_parser("auth").add_subparsers(dest="action", required=True)
-    actions.add_parser("login").add_argument("--no-browser", action="store_true")
+    login = actions.add_parser("login")
+    login.add_argument(
+        "--profile", choices=("interview", "memory-read", "memory-update"), default="interview"
+    )
+    login.add_argument("--no-browser", action="store_true")
     actions.add_parser("status")
     actions.add_parser("logout")
     commands.add_parser("projects").set_defaults(action="status")
@@ -30,6 +34,7 @@ def parse():
     save.add_argument("site")
     registration.register(commands)
     interviews.register(commands)
+    memory.register(commands)
     return root.parse_args([x for x in sys.argv[1:] if x != "--json"])
 
 
@@ -43,10 +48,12 @@ def run(args):
     client = Client()
     if args.resource in ("auth", "projects", "project"):
         if args.action == "login":
-            client.login(args.no_browser)
+            client.login(args.no_browser, args.profile)
         if args.action == "logout":
             return client.logout()
         return client.call("status")
+    if args.resource == "memory":
+        return memory.run(client, args)
     return interviews.run(client, args)
 
 

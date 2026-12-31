@@ -25,6 +25,12 @@ LEGACY = {
     "shengji-connect": "af9092d4199ae95fba333ff4d8de0ad6f7f5433189a870a5e41d9e12d38def90",
     "shengji-interview": "631b5c6949d9fc9210aa705168fe2eb210b280470a7b32f3cb3ccec85447e7be",
 }
+BUNDLES = {
+    "shengji-connect": (),
+    "shengji-interview": ("references/draft.md",),
+    "shengji-recall": (),
+    "shengji-memory": ("references/proposal.md",),
+}
 MARKER = ".shengji-managed.json"
 
 
@@ -58,9 +64,7 @@ def digest(content):
 
 def package(name):
     source = files("shengji.skills_data") / name
-    paths = ["SKILL.md"]
-    if name == "shengji-interview":
-        paths.append("references/draft.md")
+    paths = ["SKILL.md", *BUNDLES[name]]
     return {rel: source.joinpath(rel).read_bytes() for rel in paths}
 
 
@@ -82,7 +86,8 @@ def inspect_skill(dest, bundle):
             return "conflict"
         if p.name == "references":
             if not p.is_dir() or any(
-                linked(v) or v.name != "draft.md" or not v.is_file() for v in p.iterdir()
+                linked(v) or ("references/" + v.name) not in bundle or not v.is_file()
+                for v in p.iterdir()
             ):
                 return "conflict"
         elif not p.is_file():
@@ -93,7 +98,7 @@ def inspect_skill(dest, bundle):
         if (
             (Path.home() / ".local/share/shengji/managed").is_file()
             and dest.parent == (Path.home() / AGENTS["codex"]).resolve()
-            and actual == {"SKILL.md": LEGACY[dest.name]}
+            and actual == {"SKILL.md": LEGACY.get(dest.name)}
             and not (dest / "references").exists()
         ):
             return "legacy"
@@ -186,7 +191,7 @@ def manage(args, action, activate=False):
         plan = []
         report = []
         for root in roots(args):
-            for name in LEGACY:
+            for name in BUNDLES:
                 dest = root / name
                 bundle = package(name)
                 state = inspect_skill(dest, bundle)

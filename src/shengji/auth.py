@@ -15,7 +15,7 @@ from .config import Failure
 CLIENT = "shengji-cli"
 
 
-def authorize(site, manual):
+def authorize(site, manual, scope="interview transcript draft history"):
     verifier = secrets.token_urlsafe(64)
     challenge = (
         base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
@@ -61,7 +61,7 @@ def authorize(site, manual):
                 dict(
                     client_id=CLIENT,
                     response_type="code",
-                    scope="interview transcript draft history",
+                    scope=scope,
                     redirect_uri=redirect,
                     code_challenge=challenge,
                     code_challenge_method="S256",
